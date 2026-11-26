@@ -1,0 +1,35 @@
+
+<div class="app-layout">
+  <header class="header">
+    <div class="brand">
+      <h1>Support Management</h1>
+    </div>
+
+    <div class="header-actions">
+      <span class="user-role">
+        {{ userRole === 'ROLE_ADMIN' ? 'Администратор' : 'Специалист' }}
+      </span>
+
+      <button (click)="onLogout()">Выйти</button>
+    </div>
+  </header>
+
+  <nav class="navigation">
+    <a [routerLink]="dashboardRoute">Главная</a>
+    <a routerLink="/tasks">Задачи</a>
+
+    @if (userRole === 'ROLE_ADMIN') {
+      <a routerLink="/projects">Проекты</a>
+    }
+    @if (userRole === 'ROLE_ADMIN') {
+      <a routerLink="/tasks/create">Создать задачу</a>
+    }
+    @if (userRole === 'ROLE_ADMIN') {
+      <a routerLink="/specialists">Специалисты</a>
+    }
+  </nav>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

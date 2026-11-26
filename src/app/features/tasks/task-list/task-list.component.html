@@ -1,0 +1,115 @@
+
+<div class="task-page">
+  <div class="page-header">
+    <h2>Задачи</h2>
+  </div>
+ <div class="filters">
+    <div class="filter-group">
+      <label for="status">Статус:</label>
+
+      <select
+        id="status"
+        [(ngModel)]="selectedStatus"
+        (ngModelChange)="applyFilters()"
+      >
+        <option value="">Все статусы</option>
+
+        @for (status of statuses; track status) {
+          <option [value]="status">{{ status }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="direction">Сортировка:</label>
+
+      <select
+        id="direction"
+        [(ngModel)]="selectedDirection"
+        (ngModelChange)="applyFilters()"
+      >
+        <option value="DESC">Сначала новые</option>
+        <option value="ASC">Сначала старые</option>
+      </select>
+    </div>
+    <div class="filter-group">
+  <label for="project">Проект:</label>
+  <select
+    id="project"
+    [(ngModel)]="selectedProjectId"
+    (ngModelChange)="applyFilters()"
+  >
+    <option value="">Все проекты</option>
+
+    @for (project of projects; track project.id) {
+      <option [ngValue]="project.id">
+        {{ project.name }}
+      </option>
+    }
+  </select>
+</div>
+  </div>
+  @if (isLoading) {
+    <p>Загрузка задач...</p>
+  } @else if (errorMessage) {
+    <p class="error-message">{{ errorMessage }}</p>
+  } @else if (tasks.length === 0) {
+    <p>Задачи отсутствуют</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>Название</th>
+          <th>Проект</th>
+          <th>Статус</th>
+          
+          <th>Приоритет</th>
+          <th>Исполнитель</th>
+          <th>Дата создания</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (task of tasks; track task.id) {
+          <tr>
+            <td>{{ task.title }}</td>
+            <td>{{ task.projectName }}</td>
+            <td>
+  <select
+    [ngModel]="task.status"
+    (ngModelChange)="updateStatus(task, $event)"
+  >
+    @for (status of statuses; track status) {
+      <option [value]="status">
+        {{ status }}
+      </option>
+    }
+  </select>
+            </td>
+                        <td>{{ task.priority }}</td>
+                        <td>
+              @if (isAdmin) {
+                <select
+                  [ngModel]="task.userId"
+                  (ngModelChange)="assignSpecialist(task, $event)"
+                >
+                  <option [ngValue]="null" disabled>Выберите специалиста</option>
+
+                  @for (specialist of specialists; track specialist.id) {
+                    <option [ngValue]="specialist.id">
+                      {{ specialist.firstName }} {{ specialist.lastName }}
+                      ({{ specialist.username }})
+                    </option>
+                  }
+                </select>
+              } @else {
+                {{ task.userUsername || 'Не назначен' }}
+              }
+            </td>
+            <td>{{ task.createdAt | date:'dd.MM.yyyy HH:mm' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

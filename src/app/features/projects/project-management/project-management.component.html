@@ -1,0 +1,73 @@
+<div class="project-page">
+
+  <div class="page-header">
+    <h2>Управление проектами</h2>
+  </div>
+
+  <section class="project-form">
+    <h3>Создать проект</h3>
+
+    <form (ngSubmit)="createProject()">
+
+      <div class="form-group">
+        <label for="name">Название проекта</label>
+
+        <input
+          id="name"
+          type="text"
+          name="name"
+          [(ngModel)]="projectName"
+          maxlength="255"
+          required
+          placeholder="Введите название проекта"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="description">Описание</label>
+
+        <textarea
+          id="description"
+          name="description"
+          [(ngModel)]="projectDescription"
+          maxlength="1000"
+          rows="4"
+          placeholder="Описание проекта"
+        ></textarea>
+      </div>
+
+      <button type="submit" [disabled]="isCreating">
+        {{ isCreating ? 'Создание...' : 'Создать проект' }}
+      </button>
+
+    </form>
+
+    @if (errorMessage) {
+      <p class="error-message">{{ errorMessage }}</p>
+    }
+
+    @if (successMessage) {
+      <p class="success-message">{{ successMessage }}</p>
+    }
+  </section>
+
+  <section class="project-list">
+    <h3>Существующие проекты</h3>
+
+    @if (isLoading) {
+      <p>Загрузка проектов...</p>
+    } @else if (projects.length === 0) {
+      <p>Проекты отсутствуют</p>
+    } @else {
+      <div class="projects">
+        @for (project of projects; track project.id) {
+          <div class="project-card">
+            <h4>{{ project.name }}</h4>
+            <p>{{ project.description || 'Описание отсутствует' }}</p>
+          </div>
+        }
+      </div>
+    }
+  </section>
+
+</div>

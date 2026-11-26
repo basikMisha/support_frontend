@@ -1,0 +1,66 @@
+
+.app-layout {
+  min-height: 100vh;
+  background-color: #f4f6f9;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 20px;
+  color: #1e3a5f;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.user-role {
+  color: #64748b;
+  font-size: 14px;
+}
+
+button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background-color: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+}
+
+.navigation {
+  display: flex;
+  gap: 24px;
+  padding: 16px 32px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.navigation a {
+  color: #334155;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.navigation a:hover {
+  color: #2563eb;
+}
+
+.content {
+  padding: 32px;
+}

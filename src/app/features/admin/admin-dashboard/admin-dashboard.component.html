@@ -1,0 +1,48 @@
+<div class="dashboard">
+  <div class="page-header">
+    <h2>Панель администратора</h2>
+    <p>Общая статистика задач</p>
+  </div>
+
+  @if (isLoading) {
+    <p>Загрузка статистики...</p>
+  } @else if (errorMessage) {
+    <p class="error-message">{{ errorMessage }}</p>
+  } @else if (stats) {
+    <div class="stats-grid">
+
+      <div class="stat-card">
+        <h3>Всего задач</h3>
+        <p class="stat-value">{{ stats.totalTasks }}</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Новые</h3>
+        <p class="stat-value">{{ stats.tasksByStatus.NEW }}</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>В работе</h3>
+        <p class="stat-value">{{ stats.tasksByStatus.IN_PROGRESS }}</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Решено</h3>
+        <p class="stat-value">{{ stats.tasksByStatus.RESOLVED }}</p>
+      </div>
+
+    </div>
+    <div class="chart-card">
+      <h3>Распределение задач по статусам</h3>
+
+      <div class="chart-container">
+        <canvas
+          baseChart
+          [type]="doughnutChartType"
+          [data]="doughnutChartData"
+          [options]="doughnutChartOptions">
+        </canvas>
+      </div>
+    </div>
+  }
+</div>
